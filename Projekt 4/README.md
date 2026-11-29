@@ -17,7 +17,7 @@ Zaimplementuj strukturę listy dowiązaniowej (jednokierunkowej lub dwukierunk
     `bezpowtorzeń(L)` - tworzy kopię listy `L`, ale bez powtórzeń słów; zwraca wskaźnik na utworzoną kopię. Lista `L` pozostaje bez zmiany.
 
 3. (0.5 pkt.)  
-    `scal(L1, L2)` - tworzy listę `L3` zawierającą wszystkie słowa z list `L1` i `L2` (również ze wszystkimi powtórzeniami); zwraca wskaźnik na utworzoną listę. Listy `L1` i `L2` przestają istnieć (można więc wykorzystać ich węzły do zbudowania listy `L3`). Efektywne (pod względem złozoności czasowej) rozwiązanie doczepi po prostu jedną listę do drugiej.
+    `scal(L1, L2)` - tworzy listę `L3` zawierającą wszystkie słowa z list `L1` i `L2` (również ze wszystkimi powtórzeniami); zwraca wskaźnik na utworzoną listę. Listy `L1` i `L2` przestają istnieć (można więc wykorzystać ich węzły do zbudowania listy `L3`). Efektywne (pod względem złożoności czasowej) rozwiązanie doczepi po prostu jedną listę do drugiej.
 
 ## Zadanie **AL4.2.** (maks. 5 punktów)
 

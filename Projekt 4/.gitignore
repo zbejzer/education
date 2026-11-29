@@ -61,6 +61,14 @@ _deps
 ### CMake Patch ###
 CMakeUserPresets.json
 
+# Common build directories
+/build*/
+
+# CLion work directory
+/.idea/
+# CLion build directories
+/cmake-build-*/
+
 # External projects
 *-prefix/
 
