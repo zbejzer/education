@@ -39,15 +39,15 @@ class CartTest {
     }
 
     @Test
-    void addProductResetsDiscountPricesOfExistingItems() {
+    void addProductResetsEffectivePricesOfExistingItems() {
         Cart cart = new Cart();
         Product product = new Product("P003", "Mouse", 100.0);
         cart.addProduct(product);
-        cart.getAllItems()[0].setDiscountPrice(50.0);
+        cart.getAllItems()[0].setEffectivePrice(50.0);
 
         cart.addProduct(new Product("P004", "Keyboard", 149.50));
 
-        assertEquals(100.0, cart.getAllItems()[0].getDiscountPrice());
+        assertEquals(100.0, cart.getAllItems()[0].getEffectivePrice());
     }
 
     @Test
@@ -66,14 +66,14 @@ class CartTest {
 
         cart.addProduct(product);
         int sizeAfterAdd = cart.getSize();
-        double price = cart.getAllItems()[0].getPrice();
-        double discountPrice = cart.getAllItems()[0].getDiscountPrice();
+        double effectivePrice = cart.getAllItems()[0].getEffectivePrice();
+        double basePrice = cart.getAllItems()[0].getBasePrice();
         Product removed = cart.removeProduct("P040");
 
         assertAll(
                 () -> assertEquals(1, sizeAfterAdd),
-                () -> assertEquals(0.0, price),
-                () -> assertEquals(0.0, discountPrice),
+                () -> assertEquals(0.0, effectivePrice),
+                () -> assertEquals(0.0, basePrice),
                 () -> assertSame(product, removed),
                 () -> assertEquals(0, cart.getSize()));
     }
@@ -115,31 +115,33 @@ class CartTest {
     }
 
     @Test
-    void recalculateResetsDiscountPriceToPriceForAllProducts() {
+    void recalculateResetsEffectivePriceToBasePriceForAllProducts() {
         Cart cart = new Cart();
         Product product = new Product("P004", "Headphones", 200.0);
         Product product2 = new Product("P005", "Webcam", 300.0);
         cart.addProduct(product);
         cart.addProduct(product2);
 
-        cart.getAllItems()[0].setDiscountPrice(99.0);
-        cart.getAllItems()[1].setDiscountPrice(1.0);
+        cart.getAllItems()[0].setEffectivePrice(99.0);
+        cart.getAllItems()[1].setEffectivePrice(1.0);
         cart.recalculate();
 
         assertAll(
-                () -> assertEquals(200.0, cart.getAllItems()[0].getDiscountPrice()),
-                () -> assertEquals(300.0, cart.getAllItems()[1].getDiscountPrice()));
+                () -> assertEquals(200.0, cart.getAllItems()[0].getEffectivePrice()),
+                () -> assertEquals(300.0, cart.getAllItems()[1].getEffectivePrice()));
     }
 
     @Test
-    void recalculateDoesNotChangeBasePrice() {
+    void recalculateSetsEffectivePriceBackToBasePrice() {
         Cart cart = new Cart();
         Product product = new Product("P006", "USB hub", 80.0);
         cart.addProduct(product);
 
         cart.recalculate();
 
-        assertEquals(80.0, cart.getAllItems()[0].getPrice());
+        assertAll(
+                () -> assertEquals(80.0, cart.getAllItems()[0].getEffectivePrice()),
+                () -> assertEquals(80.0, cart.getAllItems()[0].getBasePrice()));
     }
 
     @Test
@@ -266,17 +268,17 @@ class CartTest {
     }
 
     @Test
-    void removeProductRecalculatesDiscountPricesOfRemainingItems() {
+    void removeProductRecalculatesEffectivePricesOfRemainingItems() {
         Cart cart = new Cart();
         Product kept = new Product("P021", "Monitor", 799.99);
         Product dropped = new Product("P022", "Keyboard", 149.50);
         cart.addProduct(kept);
         cart.addProduct(dropped);
-        cart.getAllItems()[0].setDiscountPrice(50.0);
+        cart.getAllItems()[0].setEffectivePrice(50.0);
 
         cart.removeProduct("P022");
 
-        assertEquals(799.99, cart.getAllItems()[0].getDiscountPrice());
+        assertEquals(799.99, cart.getAllItems()[0].getEffectivePrice());
     }
 
     @Test

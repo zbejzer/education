@@ -22,7 +22,7 @@ class ProductCatalogTest {
         Product kept = catalog.findByCode("PCD1");
         assertAll(
                 () -> assertEquals("Original name", kept.getName()),
-                () -> assertEquals(10.0, kept.getPrice()));
+                () -> assertEquals(10.0, kept.getEffectivePrice()));
     }
 
     @Test
@@ -78,7 +78,7 @@ class ProductCatalogTest {
         Product reAdded = catalog.findByCode("PCR4");
         assertAll(
                 () -> assertEquals("Replacement", reAdded.getName()),
-                () -> assertEquals(9.0, reAdded.getPrice()),
+                () -> assertEquals(9.0, reAdded.getEffectivePrice()),
                 () -> assertEquals(1, catalog.getSize()));
     }
 

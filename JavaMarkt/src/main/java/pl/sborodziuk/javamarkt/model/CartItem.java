@@ -2,11 +2,11 @@ package pl.sborodziuk.javamarkt.model;
 
 public class CartItem implements Sellable {
     private final Product product;
-    private double discountPrice;
+    private double effectivePrice;
 
     public CartItem(Product product) {
         this.product = product;
-        this.discountPrice = product.getPrice();
+        this.effectivePrice = product.getEffectivePrice();
     }
 
     @Override
@@ -20,23 +20,23 @@ public class CartItem implements Sellable {
     }
 
     @Override
-    public double getPrice() {
-        return product.getPrice();
+    public double getEffectivePrice() {
+        return effectivePrice;
     }
 
     public Product getProduct() {
         return product;
     }
 
-    public double getDiscountPrice() {
-        return discountPrice;
+    public double getBasePrice() {
+        return product.getEffectivePrice();
     }
 
-    public void setDiscountPrice(double discountPrice) {
-        if (discountPrice < 0) {
-            throw new IllegalArgumentException("Discount price cannot be negative");
+    public void setEffectivePrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Effective price cannot be negative");
         }
 
-        this.discountPrice = discountPrice;
+        this.effectivePrice = price;
     }
 }

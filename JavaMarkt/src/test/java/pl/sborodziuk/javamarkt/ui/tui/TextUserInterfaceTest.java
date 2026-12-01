@@ -379,7 +379,8 @@ class TextUserInterfaceTest {
                                 () -> assertSame(catalog.findByCode("P001"),
                                                 session.getCart().getAllItems()[0].getProduct(),
                                                 "Cart must hold the catalog's instance"),
-                                () -> assertEquals(799.99, session.getCart().getAllItems()[0].getProduct().getPrice()),
+                                () -> assertEquals(799.99,
+                                                session.getCart().getAllItems()[0].getProduct().getEffectivePrice()),
                                 () -> assertTrue(output.contains(EXIT_MESSAGE),
                                                 "Loop should continue to EXIT after ADD"));
         }
@@ -397,7 +398,7 @@ class TextUserInterfaceTest {
                 Product registered = catalog.findByCode("PRG5");
                 assertAll(
                                 () -> assertEquals("Speakers", registered.getName()),
-                                () -> assertEquals(199.99, registered.getPrice()),
+                                () -> assertEquals(199.99, registered.getEffectivePrice()),
                                 () -> assertTrue(output().contains(EXIT_MESSAGE),
                                                 "Loop should continue to EXIT after REGISTER"));
         }
@@ -550,7 +551,7 @@ class TextUserInterfaceTest {
                 assertAll(
                                 () -> assertTrue(output().contains("Undone: unregister R001")),
                                 () -> assertEquals("Keyboard", restored.getName()),
-                                () -> assertEquals(149.99, restored.getPrice()),
+                                () -> assertEquals(149.99, restored.getEffectivePrice()),
                                 () -> assertEquals(1, session.getCart().getSize(),
                                                 "Cart must keep its item through catalog undo"),
                                 () -> assertEquals("P001", session.getCart().getAllItems()[0].getProduct().getCode()),
@@ -579,7 +580,7 @@ class TextUserInterfaceTest {
                                 () -> assertEquals("Monitor",
                                                 session.getCart().getAllItems()[0].getProduct().getName()),
                                 () -> assertEquals(799.99,
-                                                session.getCart().getAllItems()[0].getProduct().getPrice()),
+                                                session.getCart().getAllItems()[0].getProduct().getEffectivePrice()),
                                 () -> assertTrue(output.contains(EXIT_MESSAGE)),
                                 () -> assertFalse(tui.isRunning()));
         }

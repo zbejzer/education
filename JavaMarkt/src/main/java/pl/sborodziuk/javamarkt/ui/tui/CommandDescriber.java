@@ -25,7 +25,7 @@ public class CommandDescriber implements CommandVisitor<ParsedCommand> {
         return new ParsedCommand(CommandType.REGISTER_PRODUCT,
                 List.of(command.getProduct().getCode(),
                         command.getProduct().getName(),
-                        String.valueOf(command.getProduct().getPrice())));
+                        String.valueOf(command.getProduct().getEffectivePrice())));
     }
 
     @Override

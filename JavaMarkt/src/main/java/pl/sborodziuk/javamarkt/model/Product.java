@@ -32,7 +32,7 @@ public class Product implements Sellable {
     }
 
     @Override
-    public double getPrice() {
+    public double getEffectivePrice() {
         return price;
     }
 }

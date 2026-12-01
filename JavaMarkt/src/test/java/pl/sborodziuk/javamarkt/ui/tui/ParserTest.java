@@ -255,7 +255,7 @@ class ParserTest {
                 () -> assertTrue(command instanceof RegisterProductCommand,
                         "toCommand should build a RegisterProductCommand"),
                 () -> assertEquals("Keyboard", registered.getName()),
-                () -> assertEquals(149.99, registered.getPrice()));
+                () -> assertEquals(149.99, registered.getEffectivePrice()));
     }
 
     @Test

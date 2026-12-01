@@ -201,7 +201,7 @@ class UserSessionTest {
         Product restored = session.getProductCatalog().findByCode("URG2");
         assertAll(
                 () -> assertEquals("Keyboard", restored.getName()),
-                () -> assertEquals(149.99, restored.getPrice()),
+                () -> assertEquals(149.99, restored.getEffectivePrice()),
                 () -> assertEquals(1, session.getHistory().size()),
                 () -> assertSame(register, session.getHistory().get(0)));
     }

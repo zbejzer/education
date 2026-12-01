@@ -60,7 +60,7 @@ public class Cart {
 
     public void recalculate() {
         for (CartItem p : items) {
-            p.setDiscountPrice(p.getPrice());
+            p.setEffectivePrice(p.getBasePrice());
         }
     }
 }

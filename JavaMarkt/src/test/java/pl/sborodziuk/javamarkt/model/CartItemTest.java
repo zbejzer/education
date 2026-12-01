@@ -7,10 +7,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class CartItemTest {
 
     @Test
-    void constructorInitializesDiscountPriceToProductPrice() {
+    void constructorInitializesEffectivePriceToProductPrice() {
         CartItem item = new CartItem(new Product("P001", "Monitor", 799.99));
 
-        assertEquals(799.99, item.getDiscountPrice());
+        assertAll(
+                () -> assertEquals(799.99, item.getEffectivePrice()),
+                () -> assertEquals(799.99, item.getBasePrice()));
     }
 
     @Test
@@ -20,23 +22,25 @@ class CartItemTest {
         assertAll(
                 () -> assertEquals("P007", item.getCode()),
                 () -> assertEquals("Dock", item.getName()),
-                () -> assertEquals(249.0, item.getPrice()));
+                () -> assertEquals(249.0, item.getEffectivePrice()));
     }
 
     @Test
-    void setDiscountPriceAcceptsZero() {
+    void setEffectivePriceAcceptsZero() {
         CartItem item = new CartItem(new Product("P005", "Promo item", 50.0));
 
-        item.setDiscountPrice(0.0);
+        item.setEffectivePrice(0.0);
 
-        assertEquals(0.0, item.getDiscountPrice());
+        assertAll(
+                () -> assertEquals(0.0, item.getEffectivePrice()),
+                () -> assertEquals(50.0, item.getBasePrice()));
     }
 
     @Test
-    void setDiscountPriceRejectsNegativeValue() {
+    void setEffectivePriceRejectsNegativeValue() {
         CartItem item = new CartItem(new Product("P006", "Webcam", 300.0));
 
-        assertThrows(IllegalArgumentException.class, () -> item.setDiscountPrice(-1.0));
-        assertEquals(300.0, item.getDiscountPrice());
+        assertThrows(IllegalArgumentException.class, () -> item.setEffectivePrice(-1.0));
+        assertEquals(300.0, item.getEffectivePrice());
     }
 }

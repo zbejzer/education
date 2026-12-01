@@ -59,8 +59,8 @@ history, undo) are handled by the UI itself, while domain requests are converted
   Help output, parsing, and validation are all driven from this one registry, so
   adding a command means adding one enum entry.
 - **Adapter** (`CartItem`) — wraps a `Product` behind the same `Sellable` interface,
-  delegating identity/price queries while adding cart-specific behavior (discount
-  price).
+  delegating identity and effective-price queries while adding cart-specific behavior
+  (a mutable effective price that recalculation resets to the product's base price).
 - **Iterator** (`ProductCatalog implements Iterable<Product>`) — the catalog exposes
   iteration over its contents without revealing its internal storage.
 - **Value Objects / Immutability** — `Product` and `ParsedCommand` are immutable:
@@ -73,8 +73,9 @@ keeps the command history in a stack-like structure supporting undo.
 
 ## Cross-Cutting Decisions
 
-- **Validation at boundaries** — constructors reject invalid state (blank codes, names,
-  negative/infinite prices), so domain objects can never exist in an invalid state.
+- **Validation at boundaries** — constructors and mutators reject invalid state (blank
+  codes, names, negative/infinite prices; `setEffectivePrice` rejects negative prices),
+  so domain objects can never exist in an invalid state.
 - **Fail-fast errors as exceptions** — user-facing errors are `IllegalArgumentException`
   subtypes (`UnknownCommandException`, `CommandFormatException`); the UI loop catches
   them, prints a message, and keeps running.
@@ -93,6 +94,13 @@ keeps the command history in a stack-like structure supporting undo.
 - **Extension points** — the `Sellable` interface abstracts anything purchasable, and
   the cart's price recalculation step is a hook intended for future promotion logic,
   keeping the catalog/cart structure open to new product-like and pricing concepts.
+- **Base vs effective price** — `Sellable` exposes a single price query,
+  `getEffectivePrice()`, the price in effect now (promotion-adjusted on cart items, the
+  list price on catalog products), so consumers never need to know whether a discount
+  applies. Base price is deliberately absent from the abstraction; it is a cart-item
+  reset value (`CartItem.getBasePrice()`) used by `recalculate`. Assignment mapping:
+  README `price` → base price, `discountPrice` → effective price; the immutable
+  `Product` carries no discount state.
 
 ## Testing
 

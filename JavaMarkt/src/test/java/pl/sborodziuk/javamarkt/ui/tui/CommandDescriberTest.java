@@ -134,7 +134,7 @@ class CommandDescriberTest {
         Product registered = session.getProductCatalog().findByCode("R001");
         assertAll(
                 () -> assertEquals("Keyboard", registered.getName()),
-                () -> assertEquals(149.99, registered.getPrice()));
+                () -> assertEquals(149.99, registered.getEffectivePrice()));
     }
 
     @Test
