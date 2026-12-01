@@ -96,6 +96,13 @@ class CommandTypeTest {
     }
 
     @Test
+    void fromKeywordRejectsBlankKeyword() {
+        assertAll(
+                () -> assertThrows(IllegalArgumentException.class, () -> CommandType.fromKeyword("")),
+                () -> assertThrows(IllegalArgumentException.class, () -> CommandType.fromKeyword("   ")));
+    }
+
+    @Test
     void getTargetClassifiesCommandsByTarget() {
         assertAll(
                 () -> assertEquals(CommandType.Target.SHELL, CommandType.HELP.getTarget()),

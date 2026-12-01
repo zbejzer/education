@@ -69,6 +69,10 @@ public enum CommandType {
     }
 
     public static CommandType fromKeyword(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            throw new IllegalArgumentException("Command keyword cannot be blank.");
+        }
+
         String normalizedKeyword = keyword.toLowerCase();
 
         for (CommandType cmd : values()) {
